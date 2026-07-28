@@ -1,0 +1,352 @@
+/* 版本: beta_7.17.1 - 成员页面统一样式 */
+/* 暗黑模式基础样式 - 与主网页保持一致 */
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --nav-bg: linear-gradient(to bottom, #1385ff, #49a1ff);
+    --card-bg: #ffffff;
+    --findour-bg: #e5e5e5db;
+}
+
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --nav-bg: linear-gradient(to bottom, #2d3748, #4a5568);
+    --card-bg: #2d3748;
+    --findour-bg: #1c1c1cdb;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 300ms ease, color 300ms ease;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* 导航栏样式 - 与主网页一致 */
+#mainNav {
+    background: var(--nav-bg);
+    padding: 15px 20px 15px 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(-50px);
+    opacity: 0;
+    visibility: visible;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+}
+
+body.dark-mode #mainNav {
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
+}
+
+#mainNav::before {
+    content: "悦动工作室";
+    color: rgb(252, 203, 68);
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 120px;
+    margin-left: 10px;
+}
+
+/* 导航按钮样式 */
+#backButton {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+#backButton:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: white;
+    transform: scale(1.05);
+}
+
+/* 导航栏锁定按钮 */
+#navLockToggle {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-right: 5px;
+}
+
+#navLockToggle:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#navLockToggle .lock-icon {
+    display: none;
+}
+
+#navLockToggle .unlock-icon {
+    display: block;
+}
+
+#navLockToggle.locked .lock-icon {
+    display: block;
+}
+
+#navLockToggle.locked .unlock-icon {
+    display: none;
+}
+
+/* 主题切换按钮 */
+#themeToggle {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: auto;
+    margin-right: 20px;
+    border-radius: 50%;
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#themeToggle:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.theme-icon {
+    transition: transform 0.3s ease;
+}
+
+.sun-icon {
+    display: none;
+}
+
+.moon-icon {
+    display: block;
+}
+
+body.dark-mode .sun-icon {
+    display: block !important;
+}
+
+body.dark-mode .moon-icon {
+    display: none !important;
+}
+
+/* 版本水印 */
+#versionInfo {
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+    color: rgba(0, 0, 0, 0.65);
+    font-size: 12px;
+    z-index: 998;
+}
+
+body.dark-mode #versionInfo {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* 主体内容 */
+.content {
+    margin-top: 100px;
+    padding: 20px;
+}
+
+/* ---- 原有成员页面样式（适配主题） ---- */
+h1, p {
+    cursor: default;
+}
+
+.header {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.header #name {
+    text-shadow: 2px 2px 6px rgba(0, 0, 70, 0.5), 4px 4px 12px rgba(0, 0, 70, 0.25);
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--text-color);
+    margin-top: 10px;
+}
+
+body.dark-mode .header #name {
+    text-shadow: 2px 2px 6px rgba(100, 100, 200, 0.5), 4px 4px 12px rgba(100, 100, 200, 0.25);
+}
+
+.header #introduce {
+    text-align: left;
+    margin-left: 75px;
+    padding-left: 75px;
+    font-size: 25px;
+    font-weight: 350;
+    margin-top: 0px;
+}
+
+.header #sign {
+    text-align: left;
+    margin-left: 75px;
+    padding-left: 75px;
+    font-size: 25px;
+    font-weight: 350;
+    margin-top: -25px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+#contact {
+    margin-left: 150px;
+    margin-top: 30px;
+    font-size: 25px;
+    font-weight: 350;
+}
+
+#contact-way2 {
+    margin-top: -30px;
+}
+
+/* 特定职位的显示 */
+#job_program {
+    font-size: 15px;
+    font-weight: 500;
+    background-color: #006eff55;
+    color: #006eff;
+    border-radius: 10px;
+    width: 80px;
+    margin-left: 47%;
+    margin-top: -30px;
+    text-align: center;
+}
+
+.header #image_program {
+    width: 180px;
+    height: 180px;
+    border-radius: 200px;
+    border: 5px solid #006eff;
+}
+
+#job_program_master {
+    font-size: 15px;
+    font-weight: 500;
+    background-color: #00aaa255;
+    color: #00aaa2;
+    border-radius: 10px;
+    width: 100px;
+    margin-left: 47.5%;
+    margin-top: -30px;
+    text-align: center;
+}
+
+.header #image_program_master {
+    width: 180px;
+    height: 180px;
+    border-radius: 200px;
+    border: 5px solid #00aaa2;
+}
+
+#job_master {
+    font-size: 15px;
+    font-weight: 550;
+    background-color: #ffa60055;
+    color: #cf8700;
+    border-radius: 10px;
+    width: 80px;
+    margin-left: 47.5%;
+    margin-top: -30px;
+    text-align: center;
+}
+
+.header #image_master {
+    width: 180px;
+    height: 180px;
+    border-radius: 200px;
+    border: 5px solid #e99f00;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    #mainNav::before {
+        font-size: 16px;
+        min-width: 80px;
+    }
+
+    #backButton {
+        font-size: 14px;
+        padding: 6px 15px;
+    }
+
+    #themeToggle {
+        margin-right: 10px;
+    }
+
+    .header #introduce,
+    .header #sign {
+        margin-left: 20px;
+        padding-left: 20px;
+        font-size: 18px;
+    }
+
+    #contact {
+        margin-left: 40px;
+        font-size: 18px;
+    }
+
+    #contact-way2 {
+        margin-top: -20px;
+    }
+
+    #job_program,
+    #job_master {
+        margin-left: 44%;
+    }
+
+    #job_program_master {
+        margin-left: 44%;
+    }
+
+    .header #name {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header #introduce,
+    .header #sign {
+        font-size: 15px;
+    }
+
+    #contact {
+        font-size: 15px;
+        margin-left: 20px;
+    }
+}
+
+/* 强制：禁用图片选择 */
+img {
+    -webkit-user-drag: none;
+    -moz-user-drag: none;
+    -ms-user-drag: none;
+    user-drag: none;
+}
